@@ -1,0 +1,93 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{titlesec}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{calc}        % needed for \real{} in pandoc longtables
+\usepackage{tabularx}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{lastpage}
+\usepackage{parskip}
+\usepackage{footnote}   % footnotes in longtable
+\makesavenoteenv{longtable}
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+
+\setmainfont{Liberation Sans}[
+  BoldFont       = Liberation Sans Bold,
+  ItalicFont     = Liberation Sans Italic
+]
+
+\geometry{a4paper, top=28mm, bottom=22mm, left=22mm, right=22mm, headheight=20mm}
+
+\definecolor{cid-red}    {HTML}{C83730}
+\definecolor{cid-red-dk} {HTML}{8B1A16}
+\definecolor{cid-red-lt} {HTML}{F4DCDB}
+\definecolor{cid-red-bg} {HTML}{F9EEEE}
+\definecolor{cid-gray}   {HTML}{3F3F40}
+\definecolor{cid-gray-md}{HTML}{595959}
+\definecolor{cid-gray-lt}{HTML}{F2F2F2}
+
+\hypersetup{colorlinks=true, linkcolor=cid-red-dk, urlcolor=cid-red}
+
+\titleformat{\section}{\large\bfseries\color{cid-red-dk}}{\thesection.}{0.5em}{}[\vspace{1pt}{\color{cid-red}\hrule height 0.6pt}]
+\titleformat{\subsection}{\normalsize\bfseries\color{cid-gray}}{\thesubsection.}{0.5em}{}
+\titlespacing{\section}{0pt}{16pt}{6pt}
+\titlespacing{\subsection}{0pt}{12pt}{4pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\includegraphics[height=9mm]{$template-dir$/logo.png}}
+\fancyhead[R]{\small\color{cid-gray-md}\textbf{$doc-id$}$if(doc-version)$\ v$doc-version$$endif$}
+\fancyfoot[L]{\small\color{cid-gray-md}$if(area)$$area$$else$Engenharia de Produto$endif$ · Control iD}
+\fancyfoot[R]{\small\color{cid-gray-md}Pág.\ \thepage\ de\ \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\setlist[itemize,1]{label={\color{cid-red}\textbullet}, leftmargin=1.4em, itemsep=2pt, parsep=0pt}
+\setlist[itemize,2]{label={\color{cid-gray-md}\textendash}, leftmargin=1.8em, itemsep=1pt}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setlist[enumerate,1]{leftmargin=1.6em, itemsep=2pt, parsep=0pt}
+
+$if(highlighting-macros)$
+$highlighting-macros$
+$endif$
+
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{7pt}
+
+\begin{document}
+
+\thispagestyle{fancy}
+\vspace{4mm}
+\noindent
+\begin{tabularx}{\textwidth}{|>{\columncolor{cid-gray-lt}\bfseries\color{cid-gray}}p{42mm}|X|}
+\hline
+Código & \textbf{\color{cid-red-dk}$doc-id$} \\
+\hline
+Título & $title$ \\
+\hline
+$if(product)$Produto & $product$ \\ \hline $endif$
+Versão & $if(doc-version)$$doc-version$$else$01$endif$ \\
+\hline
+Data & $if(date)$$date$$else$—$endif$ \\
+\hline
+$if(author)$Autor & $for(author)$$author$$sep$, $endfor$ \\ \hline $endif$
+$if(reviewed-by)$Revisado por & $reviewed-by$ \\ \hline $endif$
+$if(approved-by)$Aprovado por & $approved-by$ \\ \hline $endif$
+Status & $if(status)$$status$$else$Rascunho$endif$ \\
+\hline
+\end{tabularx}
+\vspace{4mm}
+\noindent{\color{cid-red}\rule{\textwidth}{0.8pt}}
+\vspace{2mm}
+
+$body$
+
+\end{document}

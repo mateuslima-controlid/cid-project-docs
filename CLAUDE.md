@@ -1,0 +1,227 @@
+# CLAUDE.md — Contexto para Claude Code
+
+> Este arquivo é lido automaticamente pelo Claude Code (VSCode) ao abrir o repositório.
+> Ele define o propósito do projeto, as convenções adotadas e as tarefas mais comuns.
+
+---
+
+## O que é este repositório
+
+Sistema de documentação de projetos de engenharia de produto da **Control iD**.
+
+Os documentos são escritos em **Markdown**, versionados no Git e convertidos para **PDF** via **Pandoc + XeLaTeX** usando o template `docs/_template/controlid.latex`. O CI (GitHub Actions) gera os PDFs automaticamente a cada push.
+
+---
+
+## Estrutura do repositório
+
+```
+repo/
+├── docs/
+│   ├── _template/
+│   │   ├── controlid.latex   ← template LaTeX com visual Control iD (NÃO EDITAR)
+│   │   └── logo.png          ← logo Control iD (NÃO EDITAR)
+│   ├── _output/              ← PDFs gerados (não commitar manualmente)
+│   ├── P001_Procedimento_Controle_Projeto.md   ← procedimento normativo
+│   ├── D001_Template.md      ← template em branco para D001
+│   └── F001_Template.md      ← template em branco para F001
+├── projects/
+│   └── [PROJ]-[NOME]/        ← uma pasta por projeto
+│       ├── D001_[titulo].md
+│       ├── F001_[titulo].md
+│       └── assets/           ← ANX-001.png, ANX-002.png ...
+├── .github/workflows/
+│   └── build-docs.yml        ← CI gera PDFs no push
+├── Makefile
+└── CLAUDE.md                 ← este arquivo
+```
+
+---
+
+## Convenções de nomenclatura
+
+| Prefixo | Tipo          | Exemplo de arquivo                              |
+|---------|---------------|-------------------------------------------------|
+| `PXXX`  | Procedimento  | `P001_Procedimento_Controle_Projeto.md`         |
+| `DXXX`  | Especificação | `D001_investigacao-touchscreen.md`              |
+| `FXXX`  | Formulário    | `F001_rtm-testes-touchscreen.md`                |
+| `AXXX`  | Anexo         | `assets/ANX-001.png`                            |
+
+Nome completo de arquivo: `[PROJ]-[CODIGO]_[titulo-em-kebab-case].md`
+
+---
+
+## Front matter YAML obrigatório
+
+Todo documento `.md` deve começar com este bloco YAML:
+
+```yaml
+---
+title: "Título do Documento"
+doc-id: "[PROJ]-D001"
+doc-version: "01"
+date: "DD/MM/AAAA"
+author:
+  - "Nome do Autor"
+reviewed-by: "Nome do Revisor"
+approved-by: "Nome do Aprovador"
+status: "Rascunho"          # Rascunho | Em Revisão | Aprovado
+product: "Nome do Produto"
+area: "Engenharia de Produto"
+---
+```
+
+Campos obrigatórios: `title`, `doc-id`, `doc-version`, `date`, `status`.
+
+---
+
+## Gerar PDFs
+
+```bash
+# Todos os documentos
+make
+
+# Verificar dependências instaladas
+make check
+
+# Limpar PDFs gerados
+make clean
+
+# Regenerar ao salvar (requer entr)
+make watch
+```
+
+Os PDFs são gerados em `docs/_output/`.
+
+---
+
+## Tipos de documentos e quando criar cada um
+
+### D001 — Especificação / Investigação
+Usado para: investigações de falha, especificações de funcionalidade, relatórios técnicos.
+
+Seções: Objetivo · Considerações · Amostras/Escopo · **Requisitos** · Análise · **Critérios de Aceitação** · Resultados · Observações · Anexos
+
+### F001 — Rastreabilidade e Testes
+Usado para: acompanhar o ciclo de vida dos requisitos do D001 durante o desenvolvimento e testes.
+
+Seções: **RTM** (requisitos → casos de teste → status) · **Log de Testes** (um bloco por caso) · **Anomalias** (um bloco por divergência) · Resumo
+
+### P001 — Procedimento
+Documento normativo. Em geral não é criado por projeto — é o documento raiz deste repositório.
+
+---
+
+## Convenções de conteúdo
+
+### Requisitos (no D001)
+- Usar `SHALL` para obrigatório, `SHOULD` para recomendado
+- IDs no formato `REQ-NNN` (REQ-001, REQ-002...)
+- Cada requisito = uma linha na tabela de requisitos E uma linha na RTM do F001
+
+### Casos de teste (no F001)
+- IDs no formato `TC-NNN`
+- Cada caso de teste = um bloco `## TC-NNN — Título`
+- Preencher setup e passos antes de executar; resultado obtido durante a execução
+
+### Anomalias (no F001)
+- IDs no formato `ANO-NNN`
+- Cada anomalia = um bloco `## ANO-NNN — Título`
+- Severidade `Alta` bloqueia o encerramento do projeto
+
+### Tabelas
+- Usar Markdown padrão GFM (pipe tables)
+- Manter colunas alinhadas (não obrigatório, mas facilita o diff)
+
+---
+
+## Fluxo Git recomendado
+
+```bash
+# Novo projeto
+git checkout -b projeto/iDFace-TOUCH-2026
+mkdir -p projects/iDFace-TOUCH-2026/assets
+cp docs/D001_Template.md projects/iDFace-TOUCH-2026/D001_investigacao.md
+cp docs/F001_Template.md projects/iDFace-TOUCH-2026/F001_rtm.md
+# ... editar e commitar
+
+# Mensagens de commit
+git commit -m "docs(D001): adiciona requisitos REQ-001 a REQ-003"
+git commit -m "docs(F001): cria casos de teste TC-001 e TC-002"
+git commit -m "docs(F001): executa TC-001, resultado Pass"
+git commit -m "docs(F001): abre ANO-001 - flat não detectado em FW < 8.4.0"
+git commit -m "docs(F001): fecha ANO-001 - resolvido em FW 8.4.0"
+```
+
+---
+
+## Tarefas comuns que o Claude Code pode executar
+
+### Criar novo projeto
+```
+Crie a estrutura de pasta para o projeto [NOME], com D001 e F001 baseados nos templates.
+```
+
+### Adicionar requisito
+```
+Adicione ao D001 do projeto iDFace-TOUCH-2026 o requisito:
+Categoria: Compatibilidade
+Descrição: O sistema SHALL suportar operação com temperatura ambiente entre 0°C e 50°C.
+Prioridade: Média
+```
+
+### Criar caso de teste
+```
+Crie no F001 o caso de teste para REQ-003, com setup, passos e resultado esperado.
+```
+
+### Registrar anomalia
+```
+Abra uma anomalia no F001 para o TC-003:
+resultado obtido foi "log não registra erro I2C", severidade Alta.
+```
+
+### Atualizar resumo do F001
+```
+Recalcule e atualize a seção Resumo do F001 com base nos status atuais de requisitos, testes e anomalias.
+```
+
+### Gerar PDF de um documento específico
+```bash
+make docs/_output/D001_investigacao-touchscreen.pdf
+```
+
+---
+
+## Dependências para rodar localmente
+
+| Ferramenta           | Instalar                                                |
+|----------------------|---------------------------------------------------------|
+| `pandoc`             | `winget install JohnMacFarlane.Pandoc` (Win) / `brew install pandoc` (Mac) / `apt install pandoc` (Linux) |
+| `xelatex`            | TeX Live: `apt install texlive-xetex texlive-latex-extra texlive-fonts-extra` |
+| `Liberation Sans`    | `apt install fonts-liberation` (já incluso no Windows/Mac) |
+| `make`               | `winget install GnuWin32.Make` (Win) / já incluso Mac/Linux |
+| `entr` (opcional)    | `apt install entr` / `brew install entr` — para `make watch` |
+
+No **Windows**, recomenda-se usar WSL2 (Ubuntu) para ter o ambiente idêntico ao CI.
+
+---
+
+## CI/CD — GitHub Actions
+
+O workflow `.github/workflows/build-docs.yml`:
+
+- Dispara em push para `main` ou `develop` quando arquivos `.md` ou o template mudam
+- Instala pandoc, texlive e fonts-liberation no runner Ubuntu
+- Roda `make all`
+- Salva os PDFs como artefatos do CI (30 dias)
+- Em push para `main`: commita os PDFs de volta ao repositório em `docs/_output/`
+
+---
+
+## O que NÃO fazer
+
+- Não editar `docs/_template/controlid.latex` ou `docs/_template/logo.png` sem alinhar com a equipe
+- Não commitar PDFs manualmente em `docs/_output/` — o CI faz isso
+- Não usar `SHOULD` como sinônimo de `SHALL` nos requisitos — têm semântica diferente
+- Não fechar um projeto com anomalias de severidade **Alta** abertas

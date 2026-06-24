@@ -1,0 +1,69 @@
+name: Build Docs
+
+on:
+  push:
+    branches: [main, develop]
+    paths:
+      - 'docs/**.md'
+      - 'projects/**.md'
+      - 'docs/_template/**'
+      - '.github/workflows/build-docs.yml'
+  pull_request:
+    paths:
+      - 'docs/**.md'
+      - 'projects/**.md'
+  workflow_dispatch:   # permite rodar manualmente pela interface do GitHub
+
+jobs:
+  build-pdfs:
+    name: Gerar PDFs
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Instalar dependências
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y \
+            pandoc \
+            texlive-xetex \
+            texlive-latex-extra \
+            texlive-fonts-extra \
+            fonts-liberation \
+            make
+
+      # Cache do TeX para acelerar builds subsequentes
+      - name: Cache TeX
+        uses: actions/cache@v4
+        with:
+          path: ~/.texlive
+          key: texlive-${{ runner.os }}-${{ hashFiles('docs/_template/*.latex') }}
+          restore-keys: texlive-${{ runner.os }}-
+
+      - name: Verificar dependências
+        run: make check
+
+      - name: Gerar PDFs
+        run: make all
+
+      # Salva os PDFs como artefatos do CI
+      # Disponíveis por 30 dias em Actions > run > Artifacts
+      - name: Upload PDFs
+        uses: actions/upload-artifact@v4
+        with:
+          name: documentos-pdf-${{ github.sha }}
+          path: docs/_output/*.pdf
+          retention-days: 30
+
+      # Em push para main: commita os PDFs de volta ao repositório
+      # Útil para equipe acessar sem precisar rodar o build localmente
+      - name: Commit PDFs gerados (apenas na main)
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/_output/*.pdf
+          git diff --cached --quiet || git commit -m "ci: rebuild PDFs [skip ci]"
+          git push
