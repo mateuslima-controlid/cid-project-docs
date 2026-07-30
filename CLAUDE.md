@@ -22,12 +22,19 @@ repo/
 │   │   ├── controlid.latex   ← template LaTeX com visual Control iD (NÃO EDITAR)
 │   │   └── logo.png          ← logo Control iD (NÃO EDITAR)
 │   ├── _output/              ← PDFs gerados (não commitar manualmente)
-│   ├── P001_Procedimento_Controle_Projeto.md   ← procedimento normativo
-│   ├── D001_Template.md      ← template em branco para D001
-│   └── F001_Template.md      ← template em branco para F001
+│   ├── P001_Procedimento_Controle_Projeto.md      ← controle de projeto
+│   ├── P002_Plano_Desenvolvimento_Software.md     ← git, branches, PR, code review
+│   ├── P003_Procedimento_Testes_VV.md             ← tipos de teste, V&V
+│   ├── P004_Procedimento_Integracao_Release.md    ← merge, versionamento, release
+│   ├── D001_Template.md      ← template: especificação / investigação técnica
+│   ├── D002_Template_Especificacao_Requisitos.md  ← template: SRS (requisitos)
+│   ├── D003_Template_Arquitetura_Software.md      ← template: arquitetura de software
+│   └── F001_Template.md      ← template: rastreabilidade e testes
 ├── projects/
 │   └── [PROJ]-[NOME]/        ← uma pasta por projeto
 │       ├── D001_[titulo].md
+│       ├── D002_[titulo].md  ← opcional, para projetos com requisitos complexos
+│       ├── D003_[titulo].md  ← opcional, para projetos com arquitetura documentada
 │       ├── F001_[titulo].md
 │       └── assets/           ← ANX-001.png, ANX-002.png ...
 ├── .github/workflows/
@@ -97,26 +104,44 @@ Os PDFs são gerados em `docs/_output/`.
 
 ## Tipos de documentos e quando criar cada um
 
-### D001 — Especificação / Investigação
-Usado para: investigações de falha, especificações de funcionalidade, relatórios técnicos.
+### D001 — Especificação de Projeto
+**Primeiro documento criado em todo projeto. Título fixo: "Especificação de Projeto — [Nome]".** Funciona como índice central do projeto durante todo o ciclo de vida.
 
-Seções: Objetivo · Considerações · Amostras/Escopo · **Requisitos** · Análise · **Critérios de Aceitação** · Resultados · Observações · Anexos
+Seções: Identificação do Projeto · Objetivo · Escopo · Contexto e Justificativa · **Requisitos de Alto Nível** · **Critérios de Aceitação** · **Documentos do Projeto** (índice) · Riscos e Dependências · Observações · Anexos
+
+> Nome de arquivo fixo: `D001_especificacao-projeto.md`
+
+### D002 — Especificação de Requisitos (SRS)
+Usado para: projetos com requisitos mais complexos que exigem documento dedicado, separado da análise técnica. Formaliza requisitos funcionais, não funcionais, restrições e critérios de aceitação.
+
+Seções: Identificação · Contexto · Stakeholders · Suposições · **Requisitos Funcionais** · **Requisitos Não Funcionais** · Critérios de Aceitação · Glossário · Anexos
+
+### D003 — Descrição da Arquitetura de Software (SAD)
+Usado para: documentar a arquitetura de software, decomposição em módulos, interfaces e decisões arquiteturais (ADRs).
+
+Seções: Visão Geral · Contexto · **Módulos e Submódulos** · **Componentes Unitários** · Interfaces · **ADRs** · Rastreabilidade Req→Módulo · Riscos · Anexos
 
 ### F001 — Rastreabilidade e Testes
-Usado para: acompanhar o ciclo de vida dos requisitos do D001 durante o desenvolvimento e testes.
+Usado para: acompanhar o ciclo de vida dos requisitos do D001/D002 durante o desenvolvimento e testes.
 
 Seções: **RTM** (requisitos → casos de teste → status) · **Log de Testes** (um bloco por caso) · **Anomalias** (um bloco por divergência) · Resumo
 
-### P001 — Procedimento
-Documento normativo. Em geral não é criado por projeto — é o documento raiz deste repositório.
+### Procedimentos (PXXX)
+
+| Procedimento | Título                                    | Quando usar                                           |
+|--------------|-------------------------------------------|-------------------------------------------------------|
+| P001         | Controle de Projeto                       | Sempre — procedimento raiz do ciclo de vida           |
+| P002         | Plano de Desenvolvimento de Software      | Para todo desenvolvimento com Git e Jira              |
+| P003         | Testes, Verificação e Validação           | Para definir tipos de teste e critérios de V&V        |
+| P004         | Integração e Release                      | Para merge de branches e publicação de releases       |
 
 ---
 
 ## Convenções de conteúdo
 
-### Requisitos (no D001)
-- Usar `SHALL` para obrigatório, `SHOULD` para recomendado
-- IDs no formato `REQ-NNN` (REQ-001, REQ-002...)
+### Requisitos (no D001 ou D002)
+- Usar `DEVE` para obrigatório, `PODE` para recomendado
+- IDs no formato `REQ-NNN` (REQ-001, REQ-002...) para funcionais; `RNF-NNN` para não funcionais (apenas no D002)
 - Cada requisito = uma linha na tabela de requisitos E uma linha na RTM do F001
 
 ### Casos de teste (no F001)
@@ -141,16 +166,18 @@ Documento normativo. Em geral não é criado por projeto — é o documento raiz
 # Novo projeto
 git checkout -b projeto/iDFace-TOUCH-2026
 mkdir -p projects/iDFace-TOUCH-2026/assets
-cp docs/D001_Template.md projects/iDFace-TOUCH-2026/D001_investigacao.md
-cp docs/F001_Template.md projects/iDFace-TOUCH-2026/F001_rtm.md
+cp docs/D001_Template.md projects/iDFace-TOUCH-2026/D001_especificacao-projeto.md
+cp docs/F001_Template.md projects/iDFace-TOUCH-2026/F001_rtm-testes.md
 # ... editar e commitar
 
 # Mensagens de commit
-git commit -m "docs(D001): adiciona requisitos REQ-001 a REQ-003"
-git commit -m "docs(F001): cria casos de teste TC-001 e TC-002"
+git commit -m "docs(D001): abre projeto, define objetivo e escopo"
+git commit -m "docs(D001): adiciona requisitos de alto nível REQ-001 a REQ-003"
+git commit -m "docs(F001): cria RTM e casos de teste TC-001 e TC-002"
 git commit -m "docs(F001): executa TC-001, resultado Pass"
 git commit -m "docs(F001): abre ANO-001 - flat não detectado em FW < 8.4.0"
 git commit -m "docs(F001): fecha ANO-001 - resolvido em FW 8.4.0"
+git commit -m "docs(D001): atualiza índice de documentos com status final"
 ```
 
 ---
@@ -166,7 +193,7 @@ Crie a estrutura de pasta para o projeto [NOME], com D001 e F001 baseados nos te
 ```
 Adicione ao D001 do projeto iDFace-TOUCH-2026 o requisito:
 Categoria: Compatibilidade
-Descrição: O sistema SHALL suportar operação com temperatura ambiente entre 0°C e 50°C.
+Descrição: O sistema DEVE suportar operação com temperatura ambiente entre 0°C e 50°C.
 Prioridade: Média
 ```
 
@@ -223,5 +250,5 @@ O workflow `.github/workflows/build-docs.yml`:
 
 - Não editar `docs/_template/controlid.latex` ou `docs/_template/logo.png` sem alinhar com a equipe
 - Não commitar PDFs manualmente em `docs/_output/` — o CI faz isso
-- Não usar `SHOULD` como sinônimo de `SHALL` nos requisitos — têm semântica diferente
+- Não usar `PODE` como sinônimo de `DEVE` nos requisitos — têm semântica diferente
 - Não fechar um projeto com anomalias de severidade **Alta** abertas

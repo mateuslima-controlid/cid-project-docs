@@ -32,11 +32,11 @@ area: "Engenharia de Produto"
 
 # RTM — Matriz de Rastreabilidade
 
-> **Como usar:** para cada `REQ-NNN` criado no D001, adicione uma linha aqui. O campo **Status** é atualizado ao concluir o caso de teste correspondente.
+> **Como usar:** para cada `REQ-NNN` criado no D001 (ou D002, se existir), adicione uma linha aqui. O campo **Status** é atualizado ao concluir o caso de teste correspondente.
 
 | ID Req. | Categoria       | Descrição do Requisito                                                                 | ID Módulo / Componente | ID Caso de Teste | Método de Verificação   | Resultado Esperado                                               | Status   | Evidência / Observação  |
 |---------|-----------------|----------------------------------------------------------------------------------------|------------------------|------------------|-------------------------|------------------------------------------------------------------|----------|-------------------------|
-| REQ-001 | [Categoria]     | O sistema SHALL [comportamento].                                                        | [Módulo]               | TC-001           | [Método]                | [O que deve acontecer]                                           | Pendente |                         |
+| REQ-001 | [Categoria]     | O sistema DEVE [comportamento].                                                        | [Módulo]               | TC-001           | [Método]                | [O que deve acontecer]                                           | Pendente |                         |
 | REQ-002 |                 |                                                                                        |                        | TC-002           |                         |                                                                  | Pendente |                         |
 
 **Status válidos:** `Pass` · `Fail` · `Pendente` · `Bloqueado` · `N/A`
@@ -173,4 +173,4 @@ area: "Engenharia de Produto"
 |------------------------------------------------------|-----------|
 | Todos os requisitos com Pass ou N/A                  | Pendente  |
 | Sem anomalias abertas de severidade Alta             | Pendente  |
-| D002 (relatório de encerramento) aprovado            | Pendente  |
+| D004 (relatório de encerramento) aprovado            | Pendente  |
