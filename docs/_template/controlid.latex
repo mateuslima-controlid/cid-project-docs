@@ -1,4 +1,4 @@
-\documentclass[11pt,a4paper]{article}
+\documentclass[$if(fontsize)$$fontsize$$else$11pt$endif$,$if(papersize)$$papersize$$else$a4paper$endif$]{article}
 \usepackage{fontspec}
 \usepackage{xcolor}
 \usepackage{geometry}
@@ -24,7 +24,11 @@
   ItalicFont     = Liberation Sans Italic
 ]
 
+$if(geometry)$
+\geometry{$geometry$}
+$else$
 \geometry{a4paper, top=28mm, bottom=22mm, left=22mm, right=22mm, headheight=20mm}
+$endif$
 
 \definecolor{cid-red}    {HTML}{C83730}
 \definecolor{cid-red-dk} {HTML}{8B1A16}

@@ -8,6 +8,9 @@ author:
 status: "Em Execução"
 product: "[Nome do Produto]"
 area: "Engenharia de Produto"
+papersize: a3paper
+fontsize: 9pt
+geometry: "a3paper, landscape, top=15mm, bottom=15mm, left=18mm, right=18mm, headheight=18mm"
 ---
 
 <!--
