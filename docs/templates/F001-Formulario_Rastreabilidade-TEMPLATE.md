@@ -35,12 +35,13 @@ geometry: "a3paper, landscape, top=15mm, bottom=15mm, left=18mm, right=18mm, hea
 
 # RTM — Matriz de Rastreabilidade
 
-> **Como usar:** para cada `REQ-NNN` criado no D001 (ou D002, se existir), adicione uma linha aqui. O campo **Status** é atualizado ao concluir o caso de teste correspondente.
+> **Como usar:** para cada requisito do D001/D002, adicione uma linha. Preencha a coluna TC quando o caso de teste for criado.
+> Colunas ID Módulo, Resultado Esperado e Evidência são mantidas no Log de Testes — não duplicar aqui.
 
-| ID Req. | Categoria       | Descrição do Requisito                                                                 | ID Módulo / Componente | ID Caso de Teste | Método de Verificação   | Resultado Esperado                                               | Status   | Evidência / Observação  |
-|---------|-----------------|----------------------------------------------------------------------------------------|------------------------|------------------|-------------------------|------------------------------------------------------------------|----------|-------------------------|
-| REQ-001 | [Categoria]     | O sistema DEVE [comportamento].                                                        | [Módulo]               | TC-001           | [Método]                | [O que deve acontecer]                                           | Pendente |                         |
-| REQ-002 |                 |                                                                                        |                        | TC-002           |                         |                                                                  | Pendente |                         |
+| ID Req.  | Grupo           | Descrição do Requisito                                                         | TC      | Método de Verificação   | Status   |
+|----------|-----------------|--------------------------------------------------------------------------------|---------|-------------------------|----------|
+| REQ-1.1  | [Grupo/Categ.]  | O sistema DEVE [comportamento mensurável].                                     | TC-001  | [Teste funcional]       | Pendente |
+| REQ-1.2  | [Grupo/Categ.]  | O sistema DEVE [comportamento mensurável].                                     | —       | [Inspeção visual]       | Pendente |
 
 **Status válidos:** `Pass` · `Fail` · `Pendente` · `Bloqueado` · `N/A`
 

@@ -16,7 +16,7 @@ geometry: "a3paper, landscape, top=15mm, bottom=15mm, left=18mm, right=18mm, hea
 # Histórico de Revisões
 
 | Versão | Data       | Autor            | Descrição                                                  |
-|--------|------------|------------------|------------------------------------------------------------|
+|--------|------------|------------------|--------------------------------------------------------------|
 | 01     | 30/07/2026 | Mateus Mangueira | Versão inicial — RTM populada com requisitos do D002 v01.  |
 
 ---
@@ -43,39 +43,31 @@ geometry: "a3paper, landscape, top=15mm, bottom=15mm, left=18mm, right=18mm, hea
 | REQ-1.3.3 | Ger. Dispositivos        | O sistema DEVE exibir status de cada dispositivo (online, offline, ocupado).          | —   | Teste funcional       | Pendente |
 | REQ-1.3.4 | Ger. Dispositivos        | O sistema DEVE permitir nomear e configurar individualmente cada dispositivo.         | —   | Teste funcional       | Pendente |
 | REQ-1.3.5 | Ger. Dispositivos        | O sistema DEVE suportar múltiplos dispositivos cadastrados e ativos simultaneamente.  | —   | Teste funcional       | Pendente |
-| REQ-1.4.1 | Controle de Acesso       | O sistema DEVE integrar com a SecBox ControlID via rede local.                        | —   | Teste de integração   | Pendente |
-| REQ-1.4.2 | Controle de Acesso       | O sistema DEVE permitir acionar portas conectadas à SecBox.                           | —   | Teste funcional       | Pendente |
-| REQ-1.4.3 | Controle de Acesso       | O sistema DEVE ler estado de sensores conectados à SecBox.                            | —   | Teste funcional       | Pendente |
-| REQ-1.4.4 | Controle de Acesso       | O sistema DEVE ler estado de botões conectados à SecBox.                              | —   | Teste funcional       | Pendente |
-| REQ-1.4.5 | Controle de Acesso       | O sistema DEVE suportar Wiegand (entrada e saída) via SecBox.                         | —   | Teste funcional       | Pendente |
-| REQ-1.5.1 | Reconhec. Facial         | O sistema DEVE realizar reconhecimento facial local via NPU embarcada.                | —   | Teste de verificação  | Pendente |
-| REQ-1.5.2 | Reconhec. Facial         | O sistema DEVE reconhecer usuários cadastrados a partir da câmera frontal.            | —   | Teste de verificação  | Pendente |
-| REQ-1.5.3 | Reconhec. Facial         | O sistema DEVE operar como servidor de reconhecimento para dispositivos conectados.   | —   | Teste de integração   | Pendente |
-| REQ-1.5.4 | Reconhec. Facial         | O sistema DEVE capturar e armazenar imagem de rosto não reconhecido no histórico.     | —   | Inspeção de log       | Pendente |
-| REQ-1.6.1 | Gravação e Captura       | O sistema DEVE permitir gravar áudio e vídeo de chamadas.                             | —   | Teste funcional       | Pendente |
-| REQ-1.6.2 | Gravação e Captura       | O sistema DEVE permitir capturar imagens estáticas da câmera de dispositivo.          | —   | Teste funcional       | Pendente |
-| REQ-1.6.3 | Gravação e Captura       | O sistema DEVE armazenar gravações e capturas em armazenamento local.                 | —   | Inspeção de arquivos  | Pendente |
-| REQ-1.6.4 | Gravação e Captura       | O sistema DEVE permitir exportar gravações e capturas via pendrive USB.               | —   | Teste funcional       | Pendente |
-| REQ-1.7.1 | Histórico de Eventos     | O sistema DEVE registrar eventos de chamadas com data, hora e dispositivo.            | —   | Inspeção de log       | Pendente |
-| REQ-1.7.2 | Histórico de Eventos     | O sistema DEVE registrar eventos de acionamento de acesso com data, hora e origem.    | —   | Inspeção de log       | Pendente |
-| REQ-1.7.3 | Histórico de Eventos     | O sistema DEVE registrar eventos de reconhecimento facial com data, hora e resultado. | —   | Inspeção de log       | Pendente |
-| REQ-1.7.4 | Histórico de Eventos     | O sistema DEVE salvar imagem do rosto junto ao evento de detecção facial.             | —   | Inspeção de log       | Pendente |
-| REQ-1.7.5 | Histórico de Eventos     | O sistema DEVE permitir cadastrar usuário a partir de imagem no histórico.            | —   | Teste funcional       | Pendente |
-| REQ-1.7.6 | Histórico de Eventos     | O sistema DEVE permitir exportar histórico de eventos via pendrive USB.               | —   | Teste funcional       | Pendente |
-| REQ-1.8.1 | Ger. Usuários            | O sistema DEVE permitir cadastrar usuários com nome e biometria facial.               | —   | Teste funcional       | Pendente |
-| REQ-1.8.2 | Ger. Usuários            | O sistema DEVE permitir remover usuários cadastrados.                                 | —   | Teste funcional       | Pendente |
-| REQ-1.8.3 | Ger. Usuários            | O sistema DEVE permitir editar dados de usuário cadastrado.                           | —   | Teste funcional       | Pendente |
-| REQ-1.8.4 | Ger. Usuários            | O sistema DEVE permitir exportar base de usuários via pendrive USB.                   | —   | Teste funcional       | Pendente |
-| REQ-1.8.5 | Ger. Usuários            | O sistema DEVE permitir importar base de usuários via pendrive USB.                   | —   | Teste funcional       | Pendente |
-| REQ-1.9.1 | Interface e Sistema      | O sistema DEVE operar em tela touchscreen de 7" como interface principal.             | —   | Inspeção visual       | Pendente |
-| REQ-1.9.2 | Interface e Sistema      | O sistema DEVE exibir tela de descanso configurável com suporte a vídeo.              | —   | Teste funcional       | Pendente |
-| REQ-1.9.3 | Interface e Sistema      | O sistema DEVE fornecer interface de configuração (rede, dispositivos, usuários).     | —   | Teste funcional       | Pendente |
-| REQ-1.9.4 | Interface e Sistema      | O sistema PODE suportar múltiplos idiomas, com PT-BR como padrão.                     | —   | Inspeção visual       | Pendente |
-| RNF-001   | Desempenho               | Reconhecimento facial local DEVE produzir resultado em ≤ 1 s por frame.              | —   | Teste de desempenho   | Pendente |
-| RNF-002   | Desempenho               | Chamada DEVE ser estabelecida em ≤ 3 s após comando em rede local.                   | —   | Teste de desempenho   | Pendente |
-| RNF-003   | Disponibilidade          | Sistema DEVE operar por ≥ 30 dias sem reinicialização não planejada.                  | —   | Validação em campo    | Pendente |
-| RNF-004   | Segurança                | Comunicação IVS ↔ SecBox DEVE ser autenticada.                                        | —   | Teste de integração   | Pendente |
-| RNF-005   | Armazenamento            | Sistema DEVE manter histórico de ≥ 30 dias sem necessidade de limpeza manual.         | —   | Teste de capacidade   | Pendente |
+| REQ-1.4.1 | Controle de Acesso       | O sistema DEVE integrar com o MAE ControlID via rede local.                           | —   | Teste de integração   | Pendente |
+| REQ-1.4.2 | Controle de Acesso       | O sistema DEVE permitir acionar portas conectadas ao MAE.                             | —   | Teste funcional       | Pendente |
+| REQ-1.4.3 | Controle de Acesso       | O sistema DEVE ler estado de sensores conectados ao MAE.                              | —   | Teste funcional       | Pendente |
+| REQ-1.4.4 | Controle de Acesso       | O sistema DEVE ler estado de botões conectados ao MAE.                                | —   | Teste funcional       | Pendente |
+| REQ-1.4.5 | Controle de Acesso       | O sistema DEVE suportar Wiegand (entrada e saída) via MAE.                            | —   | Teste funcional       | Pendente |
+| REQ-1.5.1 | Gravação e Captura       | O sistema DEVE permitir gravar áudio e vídeo de chamadas.                             | —   | Teste funcional       | Pendente |
+| REQ-1.5.2 | Gravação e Captura       | O sistema DEVE permitir capturar imagens estáticas da câmera de dispositivo.          | —   | Teste funcional       | Pendente |
+| REQ-1.5.3 | Gravação e Captura       | O sistema DEVE armazenar gravações e capturas em armazenamento local.                 | —   | Inspeção de arquivos  | Pendente |
+| REQ-1.5.4 | Gravação e Captura       | O sistema DEVE permitir exportar gravações e capturas via pendrive USB.               | —   | Teste funcional       | Pendente |
+| REQ-1.6.1 | Histórico de Eventos     | O sistema DEVE registrar eventos de chamadas com data, hora e dispositivo.            | —   | Inspeção de log       | Pendente |
+| REQ-1.6.2 | Histórico de Eventos     | O sistema DEVE registrar eventos de acionamento de acesso com data, hora e origem.    | —   | Inspeção de log       | Pendente |
+| REQ-1.6.3 | Histórico de Eventos     | O sistema DEVE permitir exportar histórico de eventos via pendrive USB.               | —   | Teste funcional       | Pendente |
+| REQ-1.7.1 | Ger. Usuários            | O sistema DEVE permitir cadastrar usuários com nome.                                  | —   | Teste funcional       | Pendente |
+| REQ-1.7.2 | Ger. Usuários            | O sistema DEVE permitir remover usuários cadastrados.                                 | —   | Teste funcional       | Pendente |
+| REQ-1.7.3 | Ger. Usuários            | O sistema DEVE permitir editar dados de usuário cadastrado.                           | —   | Teste funcional       | Pendente |
+| REQ-1.7.4 | Ger. Usuários            | O sistema DEVE permitir exportar base de usuários via pendrive USB.                   | —   | Teste funcional       | Pendente |
+| REQ-1.7.5 | Ger. Usuários            | O sistema DEVE permitir importar base de usuários via pendrive USB.                   | —   | Teste funcional       | Pendente |
+| REQ-1.8.1 | Interface e Sistema      | O sistema DEVE operar em tela touchscreen de 7" como interface principal.             | —   | Inspeção visual       | Pendente |
+| REQ-1.8.2 | Interface e Sistema      | O sistema DEVE exibir tela de descanso configurável com suporte a vídeo.              | —   | Teste funcional       | Pendente |
+| REQ-1.8.3 | Interface e Sistema      | O sistema DEVE fornecer interface de configuração (rede, dispositivos, usuários).     | —   | Teste funcional       | Pendente |
+| REQ-1.8.4 | Interface e Sistema      | O sistema PODE suportar múltiplos idiomas, com PT-BR como padrão.                     | —   | Inspeção visual       | Pendente |
+| RNF-001   | Desempenho               | Chamada DEVE ser estabelecida em ≤ 3 s após comando em rede local.                   | —   | Teste de desempenho   | Pendente |
+| RNF-002   | Disponibilidade          | Sistema DEVE operar por ≥ 30 dias sem reinicialização não planejada.                  | —   | Validação em campo    | Pendente |
+| RNF-003   | Segurança                | Comunicação IVS ↔ MAE DEVE ser autenticada.                                           | —   | Teste de integração   | Pendente |
+| RNF-004   | Armazenamento            | Sistema DEVE manter histórico de ≥ 30 dias sem necessidade de limpeza manual.         | —   | Teste de capacidade   | Pendente |
 
 ---
 
@@ -97,10 +89,10 @@ geometry: "a3paper, landscape, top=15mm, bottom=15mm, left=18mm, right=18mm, hea
 
 | Métrica             | Valor |
 |---------------------|-------|
-| Total de requisitos | 48    |
+| Total de requisitos | 40    |
 | Pass                | 0     |
 | Fail                | 0     |
-| Pendente            | 48    |
+| Pendente            | 40    |
 | Cobertura (%)       | 0%    |
 
 ## Testes
@@ -126,7 +118,7 @@ geometry: "a3paper, landscape, top=15mm, bottom=15mm, left=18mm, right=18mm, hea
 ## Status Geral do Projeto
 
 | Critério de Encerramento                          | Status                               |
-|---------------------------------------------------|--------------------------------------|
+|-----------------------------------------------------|----------------------------------------|
 | Todos os requisitos com Pass ou N/A               | Pendente — arquitetura não definida  |
 | Sem anomalias abertas de severidade Alta          | OK (nenhuma anomalia registrada)     |
 | D004 (relatório de encerramento) aprovado         | Pendente                             |
