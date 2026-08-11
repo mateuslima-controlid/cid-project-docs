@@ -113,12 +113,58 @@ repo/
 | Ferramenta | Windows | Mac | Linux |
 |------------|---------|-----|-------|
 | pandoc | `winget install JohnMacFarlane.Pandoc` | `brew install pandoc` | `apt install pandoc` |
-| xelatex | [TeX Live](https://tug.org/texlive/) | `brew install --cask mactex` | `apt install texlive-xetex texlive-latex-extra texlive-fonts-extra` |
-| Liberation Sans | (já incluso) | (já incluso) | `apt install fonts-liberation` |
-| make | `winget install GnuWin32.Make` | (já incluso) | (já incluso) |
-| entr (opcional) | — | `brew install entr` | `apt install entr` |
+| xelatex | [MiKTeX](https://miktex.org/) ou [TeX Live](https://tug.org/texlive/) | `brew install --cask mactex` | `apt install texlive-xetex texlive-latex-extra texlive-fonts-extra` |
+| Liberation Sans | [baixar e instalar manualmente](https://github.com/liberationfonts/liberation-fonts/releases) | (já incluso) | `apt install fonts-liberation` |
+| make | `winget install ezwinports.make` | (já incluso) | (já incluso) |
+| sh.exe (exigido pelo make) | [Git for Windows](https://git-scm.com/download/win) | — | — |
+| entr (opcional) | sem versão nativa — ver nota abaixo | `brew install entr` | `apt install entr` |
 
-> **Windows:** recomenda-se usar **WSL2 (Ubuntu)** para ter o ambiente idêntico ao CI.
+### Rodando no Windows nativamente
+
+As receitas do Makefile usam sintaxe de shell Unix (`mkdir -p`, `rm -f`, `command -v`),
+então o `make` no Windows precisa de um `sh.exe` no PATH — por isso o **Git for
+Windows** é necessário mesmo sem WSL.
+
+1. Instale o [Git for Windows](https://git-scm.com/download/win).
+2. Instale as demais dependências:
+   ```powershell
+   winget install JohnMacFarlane.Pandoc
+   winget install ezwinports.make
+   ```
+   > **Não use `winget install GnuWin32.Make`** — é um pacote antigo (make 3.81) e em vários
+   > casos não registra o `make.exe` no PATH corretamente, mesmo depois de reabrir o terminal.
+   > Se `ezwinports.make` também não aparecer no PATH, use o Chocolatey como alternativa:
+   > `choco install make`.
+3. **Feche e reabra o Git Bash** após instalar (o PATH só é atualizado em uma sessão nova). Confirme com `make --version`.
+4. Instale um motor LaTeX com `xelatex`: [MiKTeX](https://miktex.org/) ou [TeX Live](https://tug.org/texlive/).
+5. Instale a fonte **Liberation Sans** manualmente ([download](https://github.com/liberationfonts/liberation-fonts/releases)): botão direito no `.ttf` → "Instalar para todos os usuários".
+6. Rode os comandos a partir do **Git Bash**, aberto já na pasta do repositório (não cmd.exe
+   nem PowerShell): no Explorer de Arquivos, dentro da pasta do repo, clique com o botão
+   direito → "Mostrar mais opções" → **"Open Git Bash Here"**.
+   ```bash
+   make check
+   make
+   ```
+
+**Limitações conhecidas:**
+- `make check` não confere a fonte Liberation Sans automaticamente no Windows (`fc-list` não existe) — confirme a instalação manualmente.
+- `make watch` não funciona no Windows nativo (`entr` não tem porte para Windows). Use o WSL2 para esse comando específico, ou rode `make` manualmente após cada alteração.
+- Na primeira execução do `make`, o MiKTeX pode abrir prompts perguntando se deve instalar pacotes LaTeX que faltam (ex.: `fontspec`, `unicode-math`) — aceite a instalação automática ("Install packages on-the-fly"). Isso só acontece uma vez por pacote; as próximas execuções não pedem de novo.
+- Caracteres especiais (ex.: `→`) podem aparecer como `â†’` na saída do `make` no Git Bash — é só a codificação do terminal, não afeta o PDF gerado.
+
+**Erro `LaTeX Error: No counter 'none' defined` (tabela via `\begin{longtable}`):**
+Acontece quando o MiKTeX instala pacotes on-the-fly com o índice de pacotes desatualizado
+(mensagem `xelatex: major issue: So far, no MiKTeX administrator has checked for updates.`)
+— o `caption`/`longtable` instalado fica incompatível. Corrija atualizando os pacotes do
+MiKTeX **antes** de rodar `make` de novo:
+- Via MiKTeX Console (GUI): aba **Updates** → "Check for updates" → "Update now".
+- Via linha de comando:
+  ```bash
+  miktex packages update
+  ```
+Depois de atualizar, rode `make clean && make` novamente.
+
+> **Alternativa:** para um ambiente idêntico ao CI (Ubuntu), use **WSL2** (`wsl --install`) e siga as instruções de instalação do Linux acima dentro do terminal Ubuntu.
 
 ---
 

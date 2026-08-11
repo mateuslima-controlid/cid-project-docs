@@ -54,13 +54,23 @@ clean:
 check:
 	@echo "Verificando dependências..."
 	@command -v pandoc    >/dev/null 2>&1 && echo "  ✓ pandoc"    || echo "  ✗ pandoc não encontrado"
-	@command -v xelatex   >/dev/null 2>&1 && echo "  ✓ xelatex"   || echo "  ✗ xelatex não encontrado (instale texlive-xetex)"
+	@command -v xelatex   >/dev/null 2>&1 && echo "  ✓ xelatex"   || echo "  ✗ xelatex não encontrado (instale texlive-xetex ou MiKTeX)"
+ifeq ($(OS),Windows_NT)
+	@echo "  ! Liberation Sans: fc-list não existe no Windows, confira manualmente (Painel de Controle > Fontes)"
+else
 	@fc-list | grep -qi "liberation sans" && echo "  ✓ Liberation Sans" || echo "  ✗ Liberation Sans não encontrado (instale fonts-liberation)"
+endif
 	@test -f $(TEMPLATE)  && echo "  ✓ template"  || echo "  ✗ template não encontrado"
 
 # ── Watch mode (requer entr: brew install entr / apt install entr) ────────────
+# entr não tem versão para Windows — no Windows nativo, use WSL2 para este alvo.
 watch:
+ifeq ($(OS),Windows_NT)
+	@echo "make watch requer 'entr', que não tem versão para Windows nativo."
+	@echo "Use o WSL2 (Ubuntu) para este comando, ou rode 'make' manualmente apos salvar."
+else
 	@find docs projects -name "*.md" | entr -c make all
+endif
 
 help:
 	@echo "Control iD — Gerador de Documentos"

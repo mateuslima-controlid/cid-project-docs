@@ -225,12 +225,16 @@ make docs/_output/D001_investigacao-touchscreen.pdf
 | Ferramenta           | Instalar                                                |
 |----------------------|---------------------------------------------------------|
 | `pandoc`             | `winget install JohnMacFarlane.Pandoc` (Win) / `brew install pandoc` (Mac) / `apt install pandoc` (Linux) |
-| `xelatex`            | TeX Live: `apt install texlive-xetex texlive-latex-extra texlive-fonts-extra` |
-| `Liberation Sans`    | `apt install fonts-liberation` (já incluso no Windows/Mac) |
-| `make`               | `winget install GnuWin32.Make` (Win) / já incluso Mac/Linux |
-| `entr` (opcional)    | `apt install entr` / `brew install entr` — para `make watch` |
+| `xelatex`            | MiKTeX ou TeX Live (Win/Mac) / `apt install texlive-xetex texlive-latex-extra texlive-fonts-extra` (Linux) |
+| `Liberation Sans`    | instalar manualmente (Win) / já incluso (Mac) / `apt install fonts-liberation` (Linux) |
+| `make`               | `winget install ezwinports.make` (Win, requer também Git for Windows para o `sh.exe`; **não** usar `GnuWin32.Make` — tem problemas de PATH) / já incluso Mac/Linux |
+| `entr` (opcional)    | sem versão nativa (Win) / `brew install entr` (Mac) / `apt install entr` (Linux) — para `make watch` |
 
-No **Windows**, recomenda-se usar WSL2 (Ubuntu) para ter o ambiente idêntico ao CI.
+No **Windows nativo** (sem WSL), rode os comandos a partir do **Git Bash** — o `make`
+depende de `sh.exe` para interpretar as receitas. `make check` não confere a fonte
+Liberation Sans automaticamente (`fc-list` não existe no Windows) e `make watch` não
+funciona (sem porte do `entr`). Para um ambiente idêntico ao CI, use WSL2 (Ubuntu).
+Instruções completas: ver `README.md`.
 
 ---
 

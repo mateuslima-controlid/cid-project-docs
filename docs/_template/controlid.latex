@@ -15,9 +15,16 @@
 \usepackage{enumitem}
 \usepackage{lastpage}
 \usepackage{parskip}
-\usepackage{footnote}   % footnotes in longtable
+\usepackage{footnotehyper}   % footnotes in longtable (footnote antigo quebra com longtable atual/MiKTeX)
 \makesavenoteenv{longtable}
 \patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+
+% Pandoc (versoes recentes) gera \def\LTcaptype{none} pra tabelas sem caption.
+% longtable.sty < 4.21 (o que a maioria das distros/MiKTeX ainda traz) nao
+% sabe lidar com isso e tenta usar "none" como nome de contador, que nunca
+% foi definido -> "No counter 'none' defined" (https://github.com/jgm/pandoc/issues/11201).
+% Fix oficial: declarar esse contador dummy manualmente.
+\newcounter{none}
 
 \setmainfont{Liberation Sans}[
   BoldFont       = Liberation Sans Bold,
