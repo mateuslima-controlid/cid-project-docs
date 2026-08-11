@@ -242,17 +242,16 @@ Instruções completas: ver `README.md`.
 
 O workflow `.github/workflows/build-docs.yml`:
 
-- Dispara em push para `main` ou `develop` quando arquivos `.md` ou o template mudam
+- Dispara apenas quando um PR de `develop` para `main` é **merged** (ou manualmente via `workflow_dispatch`) e arquivos `.md` ou o template mudaram — não roda em commits individuais nem em PR aberto/sincronizado
 - Instala pandoc, texlive e fonts-liberation no runner Ubuntu
 - Roda `make all`
-- Salva os PDFs como artefatos do CI (30 dias)
-- Em push para `main`: commita os PDFs de volta ao repositório em `docs/_output/`
+- Salva os PDFs como artefatos do CI (30 dias) — não commita nada de volta no repositório em `docs/_output/`
 
 ---
 
 ## O que NÃO fazer
 
 - Não editar `docs/_template/controlid.latex` ou `docs/_template/logo.png` sem alinhar com a equipe
-- Não commitar PDFs manualmente em `docs/_output/` — o CI faz isso
+- Não commitar PDFs em `docs/_output/` — baixe do artefato do run no GitHub Actions quando precisar
 - Não usar `PODE` como sinônimo de `DEVE` nos requisitos — têm semântica diferente
 - Não fechar um projeto com anomalias de severidade **Alta** abertas

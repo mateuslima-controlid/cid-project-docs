@@ -170,4 +170,4 @@ Depois de atualizar, rode `make clean && make` novamente.
 
 ## CI/CD
 
-Push para `main` ou `develop` → GitHub Actions gera PDFs automaticamente → PDFs disponíveis como artefatos por 30 dias → em push para `main`, PDFs são commitados em `docs/_output/`.
+Merge de PR `develop` → `main` (ou disparo manual via `workflow_dispatch`) → GitHub Actions gera os PDFs automaticamente → disponíveis como artefatos do run por 30 dias (não são commitados de volta no repositório).
